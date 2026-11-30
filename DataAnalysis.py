@@ -19,7 +19,7 @@ plt.tight_layout ()
 
 plt.show ()
 
-# Angular Velocity Vs. Time Graph
+# Angular Velocity Vs. Time Graphs
 
 plt.figure (figsize = (10 ,4))
 
