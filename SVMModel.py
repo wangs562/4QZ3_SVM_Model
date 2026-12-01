@@ -36,20 +36,55 @@ def loadData():
 
     return [allFeaturesArr, allLabelsArr]
 
+def initSVM(trainSetScaled, seed):
+    classifierSVM = SVC(kernel='linear', C=1.0, random_state=seed)
+
+    classifierSVM.fit(trainSetScaled[0], trainSetScaled[1])
+
+    return classifierSVM
+
 # Data Processing Functions
 
 def splitData(inputArr, labelArr, testSize = 0.2, seed = globalSeed):
     trainX, testX, trainY, testY = train_test_split(inputArr, labelArr, test_size=testSize, random_state=seed, stratify=labelArr)
 
-    return [X_train, y_train], [X_test, y_test]
+    return [scaleUVariance(trainX), trainY], [scaleUVariance(testX), testY]
 
+def scaleUVariance(dataArr):
+    scaler = StandardScaler()
+    scaledDataArr = scaler.fit_transform(dataArr)
 
+    return scaledDataArr
+
+def predictSVM(model, testXScaled):
+    return model.predict(testXScaled)
+
+# Results Printing Functions
+
+def accReport(prediction, outputTest):
+    accuracy = accuracy_score(prediction, outputTest)
+
+    print("\n\n===== ACCURACY REPORT =====\n")
+    print("Accuracy Score: ", round(accuracy, 2))
+
+def classReport(prediction, outputTest):
+    classNames = ['Inactive', 'Active']
+    classMatrix = classification_report(outputTest, prediction, target_names=classNames)
+
+    print("\n\n===== CLASSIFICATION MATRIX =====\n")
+    print(classMatrix)
+
+    
 
 def main():
     rawFeaturesArr, labelArr = loadData()
 
-    trainSet, testSet = splitData(rawFeaturesArr, labelArr)
+    trainSetScaled, testSetScaled = splitData(rawFeaturesArr, labelArr)
 
+    SVMModel = initSVM(trainSetScaled, globalSeed)
+    SVMPrediction = predictSVM(SVMModel, testSetScaled[0])
 
+    accReport(SVMPrediction, testSetScaled[1])
+    classReport(SVMPrediction, testSetScaled[1])
 
 main()
