@@ -36,7 +36,6 @@ BORDER_COLOR_DICT = {
 # Initialization Functions
 def initializeSensors():
     rpiSense.set_imu_config(False, True, True)
-    print("delete later")
 
 def initializeSystem():
     screenFlairLED()
