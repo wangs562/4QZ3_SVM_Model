@@ -9,7 +9,8 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 from sklearn.metrics import accuracy_score, classification_report
 
-targetData = "log_SittingToLying_2026-11-29_22-01-45_data.csv"
+FOLDER_PATH = "DataCollection/"
+targetFile = ""
 
 globalSeed = 4643
 
@@ -20,7 +21,7 @@ globalSeed = 4643
 # Initialization Functions
 
 def loadData():
-    dataFrame = pd.read_csv(targetData)
+    dataFrame = pd.read_csv(FOLDER_PATH + targetFile)
 
     featuresDict = [                    # We want to use the features for acceleration magnitude and angular velocities
         'Amag',

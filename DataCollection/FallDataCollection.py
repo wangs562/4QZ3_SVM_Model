@@ -6,6 +6,8 @@ import time, csv, math
 rpiSense = SenseHat()
 rpiSense.clear()
 
+FOLDER_PATH = "DataCollection/"
+
 LED_SCREEN_SIZE = 8
 
 GREETING_TEXT = "FALL DETECTION SYSTEM - SAM WANG - IBEHS 4QZ3"
@@ -230,7 +232,7 @@ def updateActiveFlag(event):
 # CSV Functions:
 def initCSV(startPos, endPos):
     os.makedirs("DataCollection", exist_ok=True)
-    fileName = "DataCollection/log_" + startPos + "to" + endPos + "_" + datetime.now().strftime ("%Y-%m-%d_%H-%M-%S") + "_data.csv"
+    fileName = FOLDER_PATH + "log_" + startPos + "to" + endPos + "_" + datetime.now().strftime ("%Y-%m-%d_%H-%M-%S") + "_data.csv"
 
     dataFile = open(fileName, "w", newline = '')
     writer = csv.writer(dataFile)
