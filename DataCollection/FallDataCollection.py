@@ -169,10 +169,14 @@ def initCoreState():
     endPos = None
 
     startPos = getMeasure()
+    setScreenText("START", textColor=borderColor, scrollSpeed=0.05)
+
     if startPos == 'EXIT':
         return 'IDLE', None, None
 
     endPos = getMeasure()
+    setScreenText("START", textColor=borderColor, scrollSpeed=0.05)
+    
     if endPos == 'EXIT':
         return 'IDLE', None, None
 
