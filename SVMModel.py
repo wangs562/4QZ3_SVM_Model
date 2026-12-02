@@ -24,7 +24,7 @@ def loadData():
     dataFrame = pd.read_csv(FOLDER_PATH + targetFile)
 
     featuresDict = [                    # We want to use the features for acceleration magnitude and angular velocities
-        'Amag',
+        'AMag',
         'AVx',
         'AVy',
         'AVz'
@@ -108,10 +108,9 @@ def plotDecisionBound(X, y, model, scaler, i1, i2):
     grid[:, i2] = yy.ravel()
 
     Z = model.predict(scaler.transform(grid)).reshape(xx.shape)
-    Z = Z.reshape(xx.shape)
 
     plt.contourf(xx, yy, Z, cmap=plt.cm.coolwarm, alpha=0.3)
-    plt.scatter(X[:, 0], X[:, 1], c=y, cmap=plt.cm.coolwarm, edgecolors='k')
+    plt.scatter(X[:, i1], X[:, i2], c=y, cmap=plt.cm.coolwarm, edgecolors='k')
 
     plt.xlabel(indexDict[i1])
     plt.ylabel(indexDict[i2])
