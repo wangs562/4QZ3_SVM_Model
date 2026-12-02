@@ -94,14 +94,6 @@ def setScreenBorder(borderColor):
 
     print("Border set to: " + str(borderColor))
 
-def flashScreenBorder(borderType):
-    borderColor = BORDER_COLOR_DICT[borderType]
-
-    setScreenBorder(borderColor)
-    time.sleep(0.2)
-    screenClear()
-    time.sleep(0.2)
-
 
 # Accelerometer/Gyroscope Functions
 def getAccelerometerData():
@@ -317,7 +309,7 @@ def main():
 
                         try:
                             measureCore(startPos, endPos, csvArray)
-                            flashScreenBorder('CORE')
+                            setScreenText("Measuring")
                             time.sleep(0.05)
                         finally:
                             closeCSV(csvArray)
@@ -334,7 +326,7 @@ def main():
 
                     try:
                         measureCore(TARGET_START, TARGET_END, csvArray)
-                        flashScreenBorder('TARGET')
+                        setScreenText("Measuring")
                     finally:
                         closeCSV(csvArray)
                     
