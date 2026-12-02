@@ -292,6 +292,8 @@ def main():
     screenClear()
     initializeSystem()
 
+    time.sleep(1)
+
     stateFlag = 'IDLE'
     initIdleState()
     rpiSense.stick.get_events() # Due to how this function works, calling this func. without storing any data will simply clear all inputs made b4 initialization is finished
@@ -314,6 +316,7 @@ def main():
                         try:
                             measureCore(startPos, endPos, csvArray)
                             flashScreenBorder('CORE')
+                            time.sleep(0.05)
                         finally:
                             closeCSV(csvArray)
 
