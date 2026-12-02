@@ -3,7 +3,9 @@ import matplotlib.pyplot as plt
 
 FOLDER_PATH = "DataCollection/"
 
-dataFrame = pd.read_csv(FOLDER_PATH + "log_SittingToLying_2026-11-29_22-01-45_data.csv") # Format: log_ACTIVITYTYPE_YYYY-MM-DD_HH-MM-SS_data.csv
+targetFile = "log_LyingToSitting_2026-11-29_22-06-38_data.csv"
+
+dataFrame = pd.read_csv(FOLDER_PATH + targetFile) # Format: log_ACTIVITYTYPE_YYYY-MM-DD_HH-MM-SS_data.csv
 
 # Acceleration Vs. Time Graph
 

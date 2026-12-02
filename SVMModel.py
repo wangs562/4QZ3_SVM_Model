@@ -10,7 +10,7 @@ from sklearn.svm import SVC
 from sklearn.metrics import accuracy_score, classification_report
 
 FOLDER_PATH = "DataCollection/"
-targetFile = ""
+targetFile = "log_LyingToSitting_2026-11-29_22-06-38_data.csv"
 
 globalSeed = 4643
 
@@ -37,10 +37,10 @@ def loadData():
 
     return [allFeaturesArr, allLabelsArr]
 
-def initSVM(trainSetScaled, seed):
+def initSVM(trainXScaled, trainY, seed):
     classifierSVM = SVC(kernel='linear', C=1.0, random_state=seed)
 
-    classifierSVM.fit(trainSetScaled[0], trainSetScaled[1])
+    classifierSVM.fit(trainXScaled, trainY)
 
     return classifierSVM
 
@@ -49,13 +49,16 @@ def initSVM(trainSetScaled, seed):
 def splitData(inputArr, labelArr, testSize = 0.2, seed = globalSeed):
     trainX, testX, trainY, testY = train_test_split(inputArr, labelArr, test_size=testSize, random_state=seed, stratify=labelArr)
 
-    return [scaleUVariance(trainX), trainY], [scaleUVariance(testX), testY]
+    scaler, scaledTrainX, scaledTestX = scaleUVariance(trainX, testX)
 
-def scaleUVariance(dataArr):
+    return scaler, [trainX, trainY], [scaledTrainX, trainY], [scaledTestX, testY]
+
+def scaleUVariance(trainX, testX):
     scaler = StandardScaler()
-    scaledDataArr = scaler.fit_transform(dataArr)
+    scaledTrainX = scaler.fit_transform(trainX)
+    scaledTestX = scaler.transform(testX)
 
-    return scaledDataArr
+    return scaler, scaledTrainX, scaledTestX
 
 def predictSVM(model, testXScaled):
     return model.predict(testXScaled)
@@ -75,17 +78,57 @@ def classReport(prediction, outputTest):
     print("\n\n===== CLASSIFICATION MATRIX =====\n")
     print(classMatrix)
 
-    
+
+
+# Plotting Functions
+def plotDecisionBound(X, y, model, scaler, i1, i2):
+    indexDict = {
+        0 : "AMag",
+        1 : "AVx",
+        2 : "AVy",
+        3 : "AVz"
+    }
+
+    meshStep = 0.02
+
+    xMin, xMax = X[:, i1].min() - 1, X[:, i1].max() + 1
+    yMin, yMax = X[:, i2].min() - 1, X[:, i2].max() + 1
+
+    xx, yy = np.meshgrid(np.arange(xMin, xMax, meshStep), np.arange(yMin, yMax, meshStep))
+
+    grid = np.tile(X.mean(axis=0), (xx.size, 1))
+    grid[:, i1] = xx.ravel()
+    grid[:, i2] = yy.ravel()
+
+    Z = model.predict(scaler.transform(grid)).reshape(xx.shape)
+    Z = Z.reshape(xx.shape)
+
+    plt.contourf(xx, yy, Z, cmap=plt.cm.coolwarm, alpha=0.3)
+    plt.scatter(X[:, 0], X[:, 1], c=y, cmap=plt.cm.coolwarm, edgecolors='k')
+
+    plt.xlabel(indexDict[i1])
+    plt.ylabel(indexDict[i2])
+    plt.title('SVM Decision Boundary - ' + indexDict[i1] + ' vs. ' + indexDict[i2])
+
+    plt.show()
+
+
+
+# Main Function
 
 def main():
     rawFeaturesArr, labelArr = loadData()
 
-    trainSetScaled, testSetScaled = splitData(rawFeaturesArr, labelArr)
+    svmScaler, trainSetRaw, trainSetScaled, testSetScaled = splitData(rawFeaturesArr, labelArr)
 
-    SVMModel = initSVM(trainSetScaled, globalSeed)
+    SVMModel = initSVM(trainSetScaled[0], trainSetScaled[1], globalSeed)
     SVMPrediction = predictSVM(SVMModel, testSetScaled[0])
 
     accReport(SVMPrediction, testSetScaled[1])
     classReport(SVMPrediction, testSetScaled[1])
+
+    plotDecisionBound(trainSetRaw[0], trainSetRaw[1], SVMModel, svmScaler, 0, 1)
+    plotDecisionBound(trainSetRaw[0], trainSetRaw[1], SVMModel, svmScaler, 0, 2)
+    plotDecisionBound(trainSetRaw[0], trainSetRaw[1], SVMModel, svmScaler, 0, 3)
 
 main()
