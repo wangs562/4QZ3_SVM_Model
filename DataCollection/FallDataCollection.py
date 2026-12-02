@@ -94,7 +94,9 @@ def setScreenBorder(borderColor):
 
     print("Border set to: " + str(borderColor))
 
-def flashScreenBorder(borderColor):
+def flashScreenBorder(borderType):
+    borderColor = BORDER_COLOR_DICT[borderType]
+
     setScreenBorder(borderColor)
     screenClear()
 
