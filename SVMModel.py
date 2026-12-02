@@ -7,12 +7,12 @@ import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
-from sklearn.metrics import accuracy_score, classification_report
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, ConfusionMatrixDisplay
 
 FOLDER_PATH = "DataCollection/"
-targetFile = "log_LyingToSitting_2026-11-29_22-06-38_data.csv"
+targetFile = "log_FallDet_COMBINED.csv"
 
-globalSeed = 4643
+globalSeed = 3463
 
 
 
@@ -78,9 +78,16 @@ def classReport(prediction, outputTest):
     print("\n\n===== CLASSIFICATION MATRIX =====\n")
     print(classMatrix)
 
+def confusionMatrix(prediction, outputTest):
+    ConfusionMatrixDisplay.from_predictions(outputTest, prediction)
+
+    plt.xlabel("Predicted")
+    plt.ylabel("Actual")
+    plt.title('SVM Confusion Matrix')
+
+    plt.show()
 
 
-# Plotting Functions
 def plotDecisionBound(X, y, model, scaler, i1, i2):
     indexDict = {
         0 : "AMag",
@@ -126,6 +133,7 @@ def main():
 
     accReport(SVMPrediction, testSetScaled[1])
     classReport(SVMPrediction, testSetScaled[1])
+    confusionMatrix(SVMPrediction, testSetScaled[1])
 
     plotDecisionBound(trainSetRaw[0], trainSetRaw[1], SVMModel, svmScaler, 0, 1)
     plotDecisionBound(trainSetRaw[0], trainSetRaw[1], SVMModel, svmScaler, 0, 2)
