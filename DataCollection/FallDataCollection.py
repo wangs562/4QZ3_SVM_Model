@@ -233,7 +233,7 @@ def updateActiveFlag(event):
 # CSV Functions:
 def initCSV(startPos, endPos):
     os.makedirs("DataCollection", exist_ok=True)
-    fileName = FOLDER_PATH + "log_" + startPos + "to" + endPos + "_" + datetime.now().strftime ("%Y-%m-%d_%H-%M-%S") + "_data.csv"
+    fileName = FOLDER_PATH + "log_" + startPos + endPos + "_" + datetime.now().strftime ("%Y-%m-%d_%H-%M-%S") + "_data.csv"
 
     dataFile = open(fileName, "w", newline = '')
     writer = csv.writer(dataFile)
@@ -322,8 +322,8 @@ def main():
                 elif stateFlag == 'TARGET':
                     initTargetState()
 
-                    TARGET_START = "STAND"
-                    TARGET_END = "LIE"
+                    TARGET_START = "FallDet"
+                    TARGET_END = ""
 
                     csvArray = initCSV(TARGET_START, TARGET_END)
 
