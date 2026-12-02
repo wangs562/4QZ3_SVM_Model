@@ -36,6 +36,7 @@ BORDER_COLOR_DICT = {
 # Initialization Functions
 def initializeSensors():
     rpiSense.set_imu_config(False, True, True)
+    print("Sensors Initialized")
 
 def initializeSystem():
     screenFlairLED()
@@ -73,12 +74,14 @@ def screenFlairLED():
         targetCoordinateArray = screenFlairCoordinateControl(coordIndex, rowIndex)
         screenFlairLEDControl(coordIndex, targetCoordinateArray)
 
+    print("Screen Flair Executed")
+
 
 
 # LED Screen Functions:
 def setScreenText(screenText, textColor = DEFAULT_TEXT_COLOR, scrollSpeed = DEFAULT_SCROLL_SPEED):
     rpiSense.show_message(screenText, text_colour = textColor, scroll_speed = scrollSpeed)
-    print(screenText)
+    print("Screen Text: " + screenText)
 
 def screenClear():
     rpiSense.clear(255, 255, 255)
@@ -91,15 +94,12 @@ def setScreenBorder(borderColor):
         rpiSense.set_pixel(0, i, borderColor)
         rpiSense.set_pixel(7, i, borderColor)
 
-    print("Border set to: " + str(borderColor))
+    print("Border Color set to: " + str(borderColor))
 
 
 # Accelerometer/Gyroscope Functions
 def getAccelerometerData():
     accelerationRaw = rpiSense.get_accelerometer_raw()
-
-    # test data! delete later :)
-    # accelerationRaw = {'x': (random.randint(0, 100)) / 100,'y': (random.randint(0, 100)) / 100,'z': (random.randint(0, 100)) / 100}
 
     Ax = accelerationRaw['x']
     Ay = accelerationRaw['y']
@@ -111,18 +111,12 @@ def getAccelerometerData():
 
 def getGyroOrientationData():
     oriRaw = rpiSense.get_orientation()
-    
-    # test data! delete later :)
-    # oriRaw = {'pitch': (random.randint(0, 100)) / 100,'roll': (random.randint(0, 100)) / 100,'yaw': (random.randint(0, 100)) / 100}
-    
+        
     return [oriRaw['pitch'], oriRaw['roll'], oriRaw['yaw']]
 
 def getGyroAngVelData():
     angVelRaw = rpiSense.get_gyroscope_raw()
-        
-    # test data! delete later :)
-    # angVelRaw = {'x': (random.randint(0, 100)) / 100,'y': (random.randint(0, 100)) / 100,'z': (random.randint(0, 100)) / 100}
-        
+    
     return [angVelRaw['x'], angVelRaw['y'], angVelRaw['z']]
 
 
