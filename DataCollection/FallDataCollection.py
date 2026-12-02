@@ -230,6 +230,8 @@ def updateActiveFlag(event):
             return 'ENTER'
         if direction == 'up':
             return 'TOGGLE'
+        if direction == 'down':
+            return 'ABORT'
     return None
 
 
@@ -248,6 +250,10 @@ def initCSV(startPos, endPos):
 
 def closeCSV(csvArray):
     csvArray[1].close()
+
+def deleteCSV(csvArray):
+    if os.path.exists(csvArray[0]):
+        os.remove(csvArray[0])
 
 def writeRowCSV(csvArray, startPos, endPos, activeState, accelUnit, oriUnit, AVUnit):
     csvArray[2].writerow([
@@ -275,6 +281,10 @@ def measureCore(startPos, endPos, csvArray):
                 return
             elif result == "TOGGLE":
                 activeState = 1 - activeState
+            elif result == "ABORT":
+                closeCSV(csvArray)
+                deleteCSV(csvArray)
+                return
 
         writeRowCSV(csvArray, startPos, endPos, activeState, getAccelerometerData(), getGyroOrientationData(), getGyroAngVelData())
 
