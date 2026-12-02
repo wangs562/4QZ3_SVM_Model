@@ -144,7 +144,7 @@ def getMeasure():
     while True:
         for event in getJSEvents():
             result = updateMeasureFlag(event)
-            if result is not None:
+            if result is not None and result != "ENTER":
                 return result
 
         time.sleep(0.05)
@@ -276,6 +276,7 @@ def measureCore(startPos, endPos, csvArray):
                 return
             elif result == "TOGGLE":
                 activeState = 1 - activeState
+
         writeRowCSV(csvArray, startPos, endPos, activeState, getAccelerometerData(), getGyroOrientationData(), getGyroAngVelData())
 
         time.sleep(0.05)
@@ -309,7 +310,6 @@ def main():
 
                         try:
                             measureCore(startPos, endPos, csvArray)
-                            setScreenText("Measuring")
                             time.sleep(0.05)
                         finally:
                             closeCSV(csvArray)
@@ -326,7 +326,6 @@ def main():
 
                     try:
                         measureCore(TARGET_START, TARGET_END, csvArray)
-                        setScreenText("Measuring")
                     finally:
                         closeCSV(csvArray)
                     
