@@ -79,7 +79,7 @@ def classReport(prediction, outputTest):
     print(classMatrix)
 
 def confusionMatrix(prediction, outputTest):
-    ConfusionMatrixDisplay.from_predictions(outputTest, prediction)
+    ConfusionMatrixDisplay.from_predictions(outputTest, prediction, labels=[1, 0], display_labels=["Inactive (1)", "Active (0)"])
 
     plt.xlabel("Predicted")
     plt.ylabel("Actual")
@@ -90,7 +90,7 @@ def confusionMatrix(prediction, outputTest):
 
 def plotDecisionBound(X, y, model, scaler, i1, i2):
     indexDict = {
-        0 : "AMag",
+        0 : "Amag",
         1 : "AVx",
         2 : "AVy",
         3 : "AVz"

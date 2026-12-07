@@ -11,7 +11,10 @@ dataFrame = pd.read_csv(FOLDER_PATH + targetFile) # Format: log_ACTIVITYTYPE_YYY
 
 plt.figure (figsize = (10 ,4))
 
-plt.plot(dataFrame["Amag"], label=" Acceleration - magnitude ")
+plt.plot(dataFrame["AMag"], label=" Acceleration - magnitude ")
+plt.plot(dataFrame["Ax"], label=" Ax ")
+plt.plot(dataFrame["Ay"], label=" Ay ")
+plt.plot(dataFrame["Az"], label=" Az ")
 plt. plot(dataFrame["Active"]*2 , label="Activity - (x2)")
 
 plt.title("Acceleration Vs. Time")
