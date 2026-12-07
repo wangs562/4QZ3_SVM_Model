@@ -38,7 +38,7 @@ def loadData():
     return [allFeaturesArr, allLabelsArr]
 
 def initSVM(trainXScaled, trainY, seed):
-    classifierSVM = SVC(kernel='linear', C=1.0, random_state=seed)
+    classifierSVM = SVC(kernel='rbf', C=1.0, random_state=seed)
 
     classifierSVM.fit(trainXScaled, trainY)
 
@@ -79,7 +79,7 @@ def classReport(prediction, outputTest):
     print(classMatrix)
 
 def confusionMatrix(prediction, outputTest):
-    ConfusionMatrixDisplay.from_predictions(outputTest, prediction, labels=[1, 0], display_labels=["Inactive (1)", "Active (0)"])
+    ConfusionMatrixDisplay.from_predictions(outputTest, prediction, labels=[1, 0], display_labels=["Active (1)", "Inactive (0)"])
 
     plt.xlabel("Predicted")
     plt.ylabel("Actual")
